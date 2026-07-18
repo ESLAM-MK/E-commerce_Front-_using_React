@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import {useTranslation} from "react-i18next"
 import { loginSchema } from '../../validators/loginValidators.js';
 import {useDispatch} from "react-redux"
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { loginAction } from '../../redux/slices/authSlice.js';
 import Swal from 'sweetalert2';
 const GoogleIcon = () => (
@@ -148,9 +148,11 @@ const Login = () => {
                                 </div>
 
                                 <div className="flex justify-end">
+                                    <Link to={"/forget-password"}> 
                                     <label className="font-bold text-xs text-blue-500 hover:text-blue-700 cursor-pointer transition-colors">
                                     { t(`login.forget_password`)}
                                     </label>
+                                    </Link>
                                 </div>
 
                                 <button 

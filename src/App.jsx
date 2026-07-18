@@ -5,6 +5,8 @@ import Login from './pages/puplic/Login.jsx';
 import { useEffect } from 'react';
 import MarketPlace from './pages/puplic/MarketPlace.jsx';
 import Header from './components/Header.jsx';
+import Home from './pages/puplic/Home.jsx';
+import ForgetPassword from './pages/puplic/ForgetPassword.jsx';
 function ScrollToTop() {
 const { pathname } = useLocation()
 useEffect(() => {
@@ -16,22 +18,25 @@ function RootLayout(){
 return(
   <>
         <ScrollToTop />
+        <Header/>
         <Outlet/>
         </>
         )
 }
+const router =createBrowserRouter([
+  {path:"/",element:<RootLayout/>,children:[
+    {index:true , element:<Home/>},
+    {path:"/market-place",element:<MarketPlace/>},
+    {path:"/login" ,element:<Login/>},
+    {path:"/forget-password" ,element:<ForgetPassword/>}
+  ]}
+])
 function App() {
-  const router =createBrowserRouter([
-    {path:"/",element:<RootLayout/>,children:[
-      {index:true , element:<Login/>},
-      {  path:"/market-place",element:<MarketPlace/>}
-    ]}
-  ])
   return (
     <>
       <Suspense  fallback={<div>Loading...</div>}>
-      <Header/>
-        <RouterProvider router={router}></RouterProvider>
+        <RouterProvider router={router}>
+        </RouterProvider>
       </Suspense>
     </>
   )}
