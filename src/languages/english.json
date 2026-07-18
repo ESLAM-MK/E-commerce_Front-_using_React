@@ -1,0 +1,21 @@
+{
+    "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "button": "Login",
+    "noAccount": "Don't have an account? Sign up",
+    "signUp": "Sign up now",
+    "forget_password": "Forget Password?",
+    "sign_in":" Sign In with Google",
+    "email_placeholder":"name@gmail.com",
+    "Register":"Register",
+    "don't":"Don't have an account? "
+  },
+    "validation":{
+          "emailFormat": "Invalid email format",
+         "invalidPassword": "Password must be at least 8 characters",
+         "loggedin":"Logged in successfully",
+         "invalEmailPass":"Invalid email or password"
+    }
+}
